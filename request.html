@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подать заявку — Городской центр услуг</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">🏛️ Городской центр услуг</a>
+        <div class="d-flex gap-2">
+          <a href="index.html" class="btn btn-outline-light btn-sm">Главная</a>
+          <a href="myrequests.html" class="btn btn-outline-light btn-sm">Мои заявки</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="auth-card" style="max-width:500px;">
+      <h1>Запись на услугу</h1>
+
+      <!-- ВЫПАДАЮЩИЙ СПИСОК УСЛУГ -->
+      <div class="mb-3">
+        <label class="form-label">Услуга</label>
+        <select class="form-select" id="service">
+          <option value="">— Выберите услугу —</option>
+          <option value="1">Замена паспорта</option>
+          <option value="2">Справка о несудимости</option>
+          <option value="3">Выписка из ЕГРН</option>
+        </select>
+        <span class="error-msg" id="err-service"></span>
+      </div>
+
+      <!-- ДАТА (КАЛЕНДАРЬ) — по заданию формат ДД.ММ.ГГГГ -->
+      <div class="mb-3">
+        <label class="form-label">Дата оказания услуги</label>
+        <input type="date" class="form-control" id="visit_date">
+        <span class="error-msg" id="err-date"></span>
+      </div>
+
+      <!-- СПОСОБ ОПЛАТЫ -->
+      <div class="mb-3">
+        <label class="form-label">Способ оплаты</label>
+        <div class="d-flex gap-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment" id="pay-online" value="Онлайн" checked>
+            <label class="form-check-label" for="pay-online">Онлайн</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment" id="pay-terminal" value="В терминале">
+            <label class="form-check-label" for="pay-terminal">В терминале</label>
+          </div>
+        </div>
+        <span class="error-msg" id="err-payment"></span>
+      </div>
+
+      <span class="error-msg d-block mb-3" id="err-general"></span>
+
+      <button class="btn btn-primary w-100" onclick="submitRequest()">Отправить заявку</button>
+    </div>
+  </main>
+
+  <footer class="text-center text-muted py-4">
+    <small>© 2024 Городской центр услуг</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/request.js"></script>
+
+</body>
+</html>
